@@ -1,0 +1,29 @@
+# n8n self-hosted para el sistema agéntico de Contribuciones.
+# Uso:  copiar .env.example a .env, completar N8N_ENCRYPTION_KEY y luego:  docker compose up -d
+# Editor: http://localhost:5678  (solo escucha en esta máquina)
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-latest}
+    container_name: contribuciones-n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?Falta N8N_ENCRYPTION_KEY en .env}
+      - GENERIC_TIMEZONE=America/Santiago
+      - TZ=America/Santiago
+      - WEBHOOK_URL=http://localhost:5678/
+      - N8N_SECURE_COOKIE=false
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_PERSONALIZATION_ENABLED=false
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=true
+      - N8N_RUNNERS_ENABLED=true
+      - EXECUTIONS_DATA_PRUNE=true
+      - EXECUTIONS_DATA_MAX_AGE=168
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # Exportaciones de workflows (n8n export:workflow) para versionarlas en este repo privado
+      - ./workflows:/home/node/workflows
+
+volumes:
+  n8n_data:
