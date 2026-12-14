@@ -8,7 +8,7 @@
           "responseMode": "lastNode"
         }
       },
-      "id": "e6919ea0-6140-4860-b97c-2a7b7513065e",
+      "id": "bc498ddd-ed64-43f6-9311-c104810a4eef",
       "name": "Chat de contribuciones",
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.1,
@@ -16,7 +16,7 @@
         0,
         0
       ],
-      "webhookId": "334c184c-1a58-487d-a3e9-4868774a9f97"
+      "webhookId": "702ede96-50ef-41ec-8c5c-0cd5f7a782cc"
     },
     {
       "parameters": {
@@ -28,7 +28,7 @@
           "returnIntermediateSteps": true
         }
       },
-      "id": "29e87d75-af2d-45af-a900-12fc7068da2c",
+      "id": "c694766a-7383-4436-b098-07459607de8b",
       "name": "Asesor de Contribuciones",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 1.7,
@@ -49,7 +49,7 @@
           "temperature": 0.1
         }
       },
-      "id": "ab3bb87f-48e5-4067-a62f-31b4df782909",
+      "id": "2febabb0-0d6d-4786-aa9d-ba396dbc2798",
       "name": "Modelo de lenguaje",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.2,
@@ -76,7 +76,7 @@
         },
         "options": {}
       },
-      "id": "d2211e8b-cdcb-43da-a426-f634ed0c19e3",
+      "id": "a4343ebe-366a-4802-b6eb-b38c90afd476",
       "name": "Consultar maestro de roles",
       "type": "n8n-nodes-base.microsoftExcelTool",
       "typeVersion": 2.1,
@@ -96,21 +96,22 @@
           "bodyContentType": "html"
         }
       },
-      "id": "dff0baca-a3b4-4111-b1a9-7852dcd2f3f7",
+      "id": "95bba94d-8901-40cb-929f-072bf62774ea",
       "name": "Log de supervisión (Outlook)",
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
       "position": [
         620,
         0
-      ]
+      ],
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "4e869bb0-ab35-4919-9ea4-d2c5f8a5b76a",
+              "id": "891ace83-6eac-4811-8ba2-64d38f46ff53",
               "name": "output",
               "value": "={{ $('Asesor de Contribuciones').item.json.output }}",
               "type": "string"
@@ -119,7 +120,7 @@
         },
         "options": {}
       },
-      "id": "4267dbea-b175-4670-a531-a1a19129ca6c",
+      "id": "c37b5dba-074e-4959-90b1-c56c049c68d0",
       "name": "Respuesta al usuario",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -135,7 +136,7 @@
         "width": 1180,
         "color": 7
       },
-      "id": "8c7efd52-8731-455f-a764-d1b18bbd4460",
+      "id": "6caab886-9e3b-4795-a8c8-43b12facbf3e",
       "name": "Nota · Leyenda · Verde = paso determinista (sie",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -151,7 +152,7 @@
         "width": 240,
         "color": 4
       },
-      "id": "fc500950-f1d7-4552-80fa-76bb0dfc533e",
+      "id": "86e3c9c3-833c-47b8-b4ae-d329f7c32fac",
       "name": "Nota · 1 · Entrada (determinista)",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -167,7 +168,7 @@
         "width": 380,
         "color": 6
       },
-      "id": "25720fad-7471-415d-b291-cec50bcf5f32",
+      "id": "29e572f5-1a6a-4c2c-bd34-00bdfc7c2bcc",
       "name": "Nota · 2 · Razonamiento (probabilístico)",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -183,7 +184,7 @@
         "width": 340,
         "color": 4
       },
-      "id": "af179539-46dd-4b53-8817-4cab3c2257d7",
+      "id": "67ec734d-f95b-4258-857a-e5bf48d7ea94",
       "name": "Nota · 3 · Herramienta (determinista)",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -194,12 +195,12 @@
     },
     {
       "parameters": {
-        "content": "## 4 · Observabilidad (determinista)\nOutlook envía la traza: pregunta, herramientas, nº de llamadas, si escaló y respuesta.\nAsunto con [ESCALAR] para filtrar en la bandeja.",
+        "content": "## 4 · Observabilidad (determinista)\nOutlook envía la traza del Execution Log: pregunta, herramientas, nº de llamadas, si escaló y respuesta.\nAsunto con [ESCALAR] para filtrar en la bandeja.\n**Outlook en vez de Slack o Gmail:** la empresa trabaja en Microsoft 365; cumple el mismo rol de notificación humana.\nSi el correo falla, la respuesta igual llega al chat.",
         "height": 220,
         "width": 480,
         "color": 4
       },
-      "id": "8d81a9e5-7ae1-4482-901a-a83d2a81b24b",
+      "id": "c8f8fb31-8005-4ba5-9678-e59e5c4a7542",
       "name": "Nota · 4 · Observabilidad (determinista)",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -210,12 +211,12 @@
     },
     {
       "parameters": {
-        "content": "## Hacia dónde escala\nM2: Coordinador + workers (datos, pagos, normativa)\nM3: memoria por sessionId\nM4: SQL de solo lectura, calendario de cuotas\nM5: RAG de normativa SII con citas\nDetalle en ARQUITECTURA.md",
+        "content": "## Hacia dónde escala\nM2: coordinador + workers (control previo al pago, datos, normativa)\nM3: memoria por sessionId\nM4: casilla de correo como control del pago doble, con borrador para revisión humana\nM5: RAG de normativa SII con citas\nDetalle en docs/00_diseno_por_modulo.md",
         "height": 240,
         "width": 360,
         "color": 3
       },
-      "id": "93419bd1-4627-4801-894b-2c6505b229fb",
+      "id": "f7f664fe-1041-433d-9796-f61c21058c27",
       "name": "Nota · Hacia dónde escala",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
