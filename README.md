@@ -26,7 +26,7 @@ docker compose up -d     # http://localhost:5678
 ```
 
 1. Importar `workflows/m1_asesor_contribuciones.json`.
-2. Subir `datos_sinteticos/maestro_roles_ficticio.xlsx` a OneDrive y elegirlo en el nodo de Excel.
+2. Subir `datos_sinteticos/maestro_contribuciones_ficticio.xlsx` a OneDrive y elegirlo en el nodo de Excel.
 3. Cargar las credenciales de OpenAI y de Microsoft (Excel y Outlook) y reemplazar los marcadores
    `REEMPLAZAR_*`.
 4. **Open chat**: "¿Qué roles tienen alertas? Prioriza lo que nos puede costar plata."

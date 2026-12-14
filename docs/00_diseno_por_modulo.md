@@ -60,7 +60,7 @@ cambiar solo los nodos marcados como "Medio" a Gmail, Slack y HubSpot free en la
 
 `Chat Trigger → Asesor de Contribuciones (Tools Agent, máx. 8) + Excel 365 Tool → Outlook (log) → Set`
 
-Archivo: `workflows/m1_asesor_contribuciones.json`. Datos: `datos_sinteticos/maestro_roles_ficticio.xlsx`.
+Archivo: `workflows/m1_asesor_contribuciones.json`. Datos: `datos_sinteticos/maestro_contribuciones_ficticio.xlsx` (hojas Roles y Pagos; generado con `scripts/generar_maestro.py`).
 
 ### M2 · Multiagente (PDF)
 
